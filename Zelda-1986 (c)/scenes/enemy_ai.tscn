@@ -1,0 +1,152 @@
+[gd_scene load_steps=16 format=3 uid="uid://c3d8l6ud2yi2j"]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai.gd" id="1_gh8al"]
+[ext_resource type="Texture2D" uid="uid://cpaxgwmh1ar4f" path="res://sprites/enemy.png" id="2_1v0bc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rart7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q14m3"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5rh7"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidqr"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lmed"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1wie"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdma4"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbkl3"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i61rp"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmy27"]
+atlas = ExtResource("2_1v0bc")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y01ti"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q14m3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5rh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidqr")
+}],
+"loop": true,
+"name": &"walkDown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lmed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1wie")
+}],
+"loop": true,
+"name": &"walkLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdma4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbkl3")
+}],
+"loop": true,
+"name": &"walkRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i61rp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmy27")
+}],
+"loop": true,
+"name": &"walkUp",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xqd12"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtxou"]
+size = Vector2(29, 29)
+
+[node name="EnemyAI" type="CharacterBody2D" node_paths=PackedStringArray("nav", "rcArray")]
+script = ExtResource("1_gh8al")
+nav = NodePath("NavigationAgent2D")
+maxX = 320.0
+minX = -270.0
+maxY = 320.0
+minY = -270.0
+rcArray = [NodePath("RCDown"), NodePath("RCUp"), NodePath("RCRight"), NodePath("RCLeft")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rart7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_y01ti")
+animation = &"idle"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="RCDown" type="RayCast2D" parent="."]
+target_position = Vector2(0, 24)
+
+[node name="RCUp" type="RayCast2D" parent="."]
+target_position = Vector2(0, -24)
+
+[node name="RCRight" type="RayCast2D" parent="."]
+target_position = Vector2(24, 0)
+
+[node name="RCLeft" type="RayCast2D" parent="."]
+target_position = Vector2(-24, 0)
+
+[node name="SeeArea" type="Area2D" parent="."]
+position = Vector2(-16, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeeArea"]
+position = Vector2(16, 16)
+shape = SubResource("CircleShape2D_xqd12")
+debug_color = Color(0.933333, 0.243137, 0.247059, 0.419608)
+
+[node name="EnemyArea" type="Area2D" parent="."]
+position = Vector2(-16, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyArea"]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_xtxou")
+debug_color = Color(0.6, 0.545098, 0, 0.419608)
+
+[connection signal="body_entered" from="SeeArea" to="." method="_on_see_area_body_entered"]
+[connection signal="body_exited" from="SeeArea" to="." method="_on_see_area_body_exited"]

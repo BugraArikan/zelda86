@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpkb87ejddsbw"]
+
+[ext_resource type="Script" path="res://Scripts/swordBullet.gd" id="1_peu8n"]
+[ext_resource type="Texture2D" uid="uid://c452q8qsy5s6i" path="res://Sprites/sword.png" id="2_bi11f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ydlt"]
+size = Vector2(9, 18)
+
+[node name="swordBullet" type="Area2D"]
+top_level = true
+script = ExtResource("1_peu8n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bi11f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_6ydlt")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmnconh0a0s3e"]
+
+[ext_resource type="PackedScene" uid="uid://b46ydqgkwt2li" path="res://scenes/link.tscn" id="2_jw2u0"]
+[ext_resource type="Texture2D" uid="uid://chioeq5arqmx8" path="res://sprites/dungeon.png" id="3_0jt4y"]
+[ext_resource type="PackedScene" uid="uid://c3d8l6ud2yi2j" path="res://scenes/enemy_ai.tscn" id="5_qum3c"]
+[ext_resource type="Script" path="res://scripts/Trap.gd" id="6_8bg6e"]
+[ext_resource type="Texture2D" uid="uid://cpaxgwmh1ar4f" path="res://sprites/enemy.png" id="6_8n0r4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1748v"]
+radius = 16.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_d75el"]
+vertices = PackedVector2Array(214, 166, 42, 166, 42, 74, 214, 74)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(32, 64, 224, 64, 224, 176, 32, 176)])
+source_geometry_group_name = &"navigation_polygon_source_group"
+
+[node name="World" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="mapTexture" type="Sprite2D" parent="."]
+position = Vector2(128, 120)
+texture = ExtResource("3_0jt4y")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="mapTexture"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="mapTexture/StaticBody2D"]
+polygon = PackedVector2Array(-128, -88, -128, 88, -96, 56, -96, 8, -112, 16, -112, -16, -96, -8, -96, -56)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="mapTexture/StaticBody2D"]
+polygon = PackedVector2Array(-128, -88, 128, -88, 96, -56, -96, -56)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="mapTexture/StaticBody2D"]
+polygon = PackedVector2Array(128, -88, 128, 88, 96, 56, 96, 8, 112, 16, 112, -16, 96, -8, 96, -56)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="mapTexture/StaticBody2D"]
+polygon = PackedVector2Array(-128, 88, 128, 88, 96, 56, 8, 56, 16, 72, -16, 72, -8, 56, -96, 56)
+
+[node name="Link" parent="." instance=ExtResource("2_jw2u0")]
+position = Vector2(88, 120)
+motion_mode = 1
+
+[node name="Trap" type="Area2D" parent="."]
+position = Vector2(168, 120)
+script = ExtResource("6_8bg6e")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Trap"]
+texture = ExtResource("6_8n0r4")
+hframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap"]
+shape = SubResource("CircleShape2D_1748v")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_d75el")
+
+[node name="EnemyAI" parent="." instance=ExtResource("5_qum3c")]
+position = Vector2(64, 136)
+motion_mode = 1
+
+[connection signal="body_entered" from="Trap" to="Trap" method="_on_body_entered"]

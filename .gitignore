@@ -1,0 +1,15 @@
+# Godot 3 specific ignores
+.import/
+export.cfg
+export_presets.cfg
+
+# Godot 4 specific ignores
+.godot/
+
+# Imported translations (if you generate them from CSV, etc.)
+*.translation
+
+# Mono-specific ignores (if using C#)
+.mono/
+data_*/
+mono_crash.*.json
